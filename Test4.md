@@ -1,0 +1,1 @@
+new File("D:/build/hook_groovy_trace.txt") << "Hook triggered at ${new Date()}\n"
