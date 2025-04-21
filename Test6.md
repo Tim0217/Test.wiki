@@ -1,0 +1,1 @@
+ var nLogSettings = hostContext.Configuration.GetSection("NLog").Get<NLogSettings>() ?? new NLogSettings();
