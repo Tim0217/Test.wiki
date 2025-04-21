@@ -14,3 +14,22 @@ public class NLogSettings
 
   var nLogSettings = hostContext.Configuration.GetSection("NLog").Get<NLogSettings>() ?? new NLogSettings();
   LogHelper.configure(nLogSettings);
+
+
+
+public RegistrationApiTest() {
+    _config = new ConfigurationBuilder()
+        .SetBasePath(AppContext.BaseDirectory)
+        .AddJsonFile("appsettings.json")
+        .Build();
+
+    _apiUrl = _config["Api:EnrollmentUrl"]!;
+
+    nLogSettings = _config.GetSection("NLog").Get<NLogSettings>() ?? new NLogSettings();
+           
+    LogHelper.configure(nLogSettings);
+    _testTokenList = getTestTokenList();
+
+    var handler = new HttpClientHandler { UseDefaultCredentials = true };
+    _httpClient = new HttpClient(handler);
+}
