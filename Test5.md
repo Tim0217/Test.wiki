@@ -1,1 +1,0 @@
-System.IO.FileNotFoundException : The configuration file 'appsettings.json' was not found and is not optional. The expected physical path was 'D:\DevelopArea\EHealthSolution\EHealthTest\bin\Debug\net8.0\appsettings.json'.
