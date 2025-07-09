@@ -1,0 +1,17 @@
+ <div class="card shadow-sm">
+     <div class="card-body">
+         <h3 class="card-title mb-4">請輸入驗證碼</h3>
+         <div class="mb-3">
+             <label for="txtCaptcha" class="form-label">驗證碼</label>
+             <asp:TextBox ID="txtCaptcha" runat="server" CssClass="form-control" placeholder="輸入圖中驗證碼" />
+         </div>
+         <div class="mb-3">
+             <img id="captchaImage" src="Captcha.aspx" alt="驗證碼圖片" class="border rounded" />
+             <a href="#" class="ms-3" onclick="reloadCaptcha(); return false;">🔄 看不清楚？換一張</a>
+         </div>
+         <div class="mb-3">
+             <asp:Button ID="btnSubmit" runat="server" Text="送出" CssClass="btn btn-primary" OnClick="btnSubmit_Click" />
+         </div>
+         <asp:Label ID="lblResult" runat="server" CssClass="fw-bold" />
+     </div>
+ </div>
