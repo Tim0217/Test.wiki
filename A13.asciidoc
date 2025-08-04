@@ -1,0 +1,77 @@
+我調整了一下, 現在一共會輸入三次List<model>, 也就是底下這段會做三次
+foreach (MassMaster massMaster in massMasterList)
+我需要第1,2次的資料印在同一頁, 而我也在第二次迴圈後, 插入分頁符號
+所以第1頁列印完全正確, 但第2頁預期要印出合併後的title , 再加上實際資料list<model>
+但現在第三次的迴圈, 只有title在第2頁, 而實際資料list<model>出現在第3頁, 等於第2頁空了一大塊空白
+請幫忙修正
+
+private void initialWorkBook() {
+
+     string serviceDate = "2025/07/24";
+     string title = "";
+     int lastRow = 0;
+
+     _workBook = new ExcelPackage();
+     List<string> siteIdList = DataUtil.parseCSVString(ConfigurationHelper.getMassServiceSiteIdList());
+     foreach (string siteId in siteIdList) {
+
+         int massMasterTableCount = 0;
+         int dataRowStart = 2;
+         int massMasterDataSectionRowStart = 1;
+
+         var worksheet = _workBook.Workbook.Worksheets.Add(getSiteName(siteId));
+         var massMasterList = massMasterManager.getBySiteId(siteId, serviceDate);
+
+         foreach (MassMaster massMaster in massMasterList) {
+
+             title = DateTime.Now.Year.ToString() + "年預約按摩名單(" + getSiteName(siteId) + getMasterMassName(massMaster.massMasterId) + ")";
+             worksheet.Cells["A" + massMasterDataSectionRowStart.ToString()].Value = title;
+             worksheet.Cells["A" + massMasterDataSectionRowStart.ToString() + ":E" + massMasterDataSectionRowStart.ToString()].Merge = true;
+             // 設定合併後的樣式
+             applyMergedCellStyle(worksheet.Cells["A" + massMasterDataSectionRowStart.ToString()]);
+        
+             var resultList = getdata();
+             //資料從A2開始
+             worksheet.Cells[dataRowStart, 1].LoadFromCollection(resultList, true, TableStyles.None);
+
+             // 填完資料立刻 AutoFit
+             AutoFitAllColumns(worksheet);
+
+           
+
+             //設定表格資料區域的邊框
+             applyDataBorders(worksheet);
+
+             worksheet.Tables[massMasterTableCount].ShowFilter = false;
+             worksheet.Tables[massMasterTableCount].TableStyle = TableStyles.None;
+
+             
+                 // 確認資料載入後的最後一行
+                 lastRow = worksheet.Dimension.End.Row;
+                 // 在最後一行的下一列插入空白行並設定高度
+                 worksheet.Row(lastRow + 1).Height = 90; // 插入空白行（自動創建）
+             
+             massMasterTableCount += 1;
+             massMasterDataSectionRowStart = massMasterDataSectionRowStart + resultList.Count + 3;
+             dataRowStart = dataRowStart + resultList.Count + 3;
+
+             if (massMasterTableCount.Equals(2)) {
+                 // 插入分頁符號（Page Break）
+                 worksheet.Row(massMasterDataSectionRowStart).PageBreak = true;
+             }
+
+         }
+
+       
+     }
+
+    
+     foreach (var sheet in _workBook.Workbook.Worksheets) {
+         sheet.Columns.Width = 20;
+         sheet.PrinterSettings.FitToPage = true;
+         sheet.PrinterSettings.FitToWidth = 1;
+         sheet.PrinterSettings.FitToHeight = 0;
+         sheet.PrinterSettings.Orientation = eOrientation.Portrait;
+         sheet.PrinterSettings.PaperSize = ePaperSize.A4;
+     }
+ }
