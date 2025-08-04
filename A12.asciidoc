@@ -54,6 +54,7 @@ private void initialWorkBook() {
              massMasterDataSectionRowStart = massMasterDataSectionRowStart + resultList.Count + 3;
              dataRowStart = dataRowStart + resultList.Count + 3;
 
+            //==如果是第二個list<user>印完, 就插入分頁==
              if (massMasterCount.Equals(1)) {
                  // 插入分頁符號（Page Break）
                  worksheet.Row(1).PageBreak = true;
