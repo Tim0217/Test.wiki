@@ -1,0 +1,76 @@
+我使用Jquery-ui套件要實作autoComplete 功能, 是有成功顯示, 但我預期回傳至Div的資料區塊要有三列, 但執行後卻只有顯示姓名
+以下是我的主程式
+$("#ApplicantSelector").autocomplete({
+    minLength: 3,
+    appendTo: "#container",
+    source: function (request, response) {
+        $.ajax({
+            url: mainApp.virtualPath + '/api/HrUserApi/getByFuzzleWorkId',
+            type: 'post',
+            contentType: 'application/json',
+            data: JSON.stringify({ workId: request.term }),
+            success: function (data) {
+                response($.map(data, function (item) {
+                    return {
+                        label: item.nativeName, // 點選時顯示的值
+                        value: item.workId,     // 填入 input 的值
+                        nativeName: item.nativeName,
+                        loginId: item.loginId,
+                        employeeId: item.employeeId,
+                        officePhone: item.officePhone,
+                        deptName: item.deptName
+                    };
+                }))
+            }
+        })
+    },
+
+    renderItem: function (ul, item) {
+        var itemHtml = "<div class='ui-menu-item-content'>"
+            + "<div class='row1'>" + item.nativeName + " (" + item.loginId + ")</div>"
+            + "<div class='row1'>" + item.employeeId + " #" + item.officePhone + "</div>"
+            + "<div class='row1'>" + item.deptName + "</div>"
+            + "</div>";
+        return $("<li>")
+            .data("ui-autocomplete-item", item)
+            .append(itemHtml)
+            .appendTo(ul);
+    }
+});
+
+以下是我的CSS樣式設定
+ .ui-autocomplete {
+     background-color: #fff; /* 背景色設為白色 */
+     border: 1px solid #ccc;
+     z-index: 9999;
+     font-family: "Microsoft JhengHei", "微軟正黑體", sans-serif;
+     font-size: 10pt;
+ }
+
+ .ui-menu .ui-menu-item {
+     padding: 5px 10px; /* 解決被切斷問題 */
+     border-bottom: 1px solid #eee; /* 行與行之間的分隔線 */
+ }
+
+
+     /* 懸停時的背景色設定 */
+     .ui-menu .ui-menu-item:hover,
+     .ui-menu .ui-menu-item.ui-state-active {
+         background-color: dodgerblue; /* 鼠標懸停時變為 dodgerblue */
+         color: #fff; /* 文字顏色變為白色 */
+     }
+
+
+ /* 增加顯示三行的樣式 */
+ .ui-menu-item-content {
+     display: flex;
+     flex-direction: column;
+     gap: 4px; /* 行間間距 */
+ }
+
+ .row1 {
+     font-size: 10pt;
+     line-height: 1.2;
+ }
+
+Api回傳資料是正確的, console也沒有錯誤, 但就是沒辦法顯示三列資料, 只有顯示姓名(nativeName)
