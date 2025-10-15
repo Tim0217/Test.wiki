@@ -1,0 +1,49 @@
+假設 PDF 檔在 server 端路徑為 ~/Files/example.pdf，你可以這樣：
+
+C#
+public ActionResult ShowPdf()
+{
+    string filePath = Server.MapPath("~/Files/example.pdf");
+    byte[] fileBytes = System.IO.File.ReadAllBytes(filePath);
+    return File(fileBytes, "application/pdf", fileDownloadName: null); // 不指定檔名就會 inline
+}
+或是手動設定 Header：
+
+C#
+public ActionResult ShowPdf()
+{
+    string filePath = Server.MapPath("~/Files/example.pdf");
+    byte[] fileBytes = System.IO.File.ReadAllBytes(filePath);
+
+    Response.Clear();
+    Response.ContentType = "application/pdf";
+    Response.AddHeader("Content-Disposition", "inline; filename=example.pdf");
+    Response.BinaryWrite(fileBytes);
+    Response.End();
+
+    return new EmptyResult();
+}
+主要控制點：Content-Disposition Header
+inline：在瀏覽器「直接開啟或預覽」檔案（如果副檔名支援）。
+attachment：瀏覽器呈現下載對話窗。
+HTTP
+Content-Disposition: inline; filename="example.pdf"
+前端怎麼呼叫
+在 HTML 放一個連結：
+
+HTML
+<a href="/YourController/ShowPdf" target="_blank">檢視 PDF</a>
+或用 JS 開新分頁：
+
+js
+window.open('/YourController/ShowPdf');
+只要瀏覽器設定 PDF 為「在 Chrome 顯示」，就能直接預覽而非下載。
+
+補充
+使用 iframe 也可以直接預覽 PDF：
+HTML
+<iframe src="/YourController/ShowPdf" style="width:100%;height:600px"></iframe>
+若使用 Attach 方式（attachment），則會觸發下載。
+這個行為完全由 HTTP Header 決定，程式只要正確設置回應的 headers。
+結論：
+你只要 C# 回應 PDF 時，用 inline 做 Content-Disposition，就能讓 Chrome 直接開啟 PDF 檔案（只要用戶瀏覽器設定沒阻擋）。無須進行下載、無須額外插件。
