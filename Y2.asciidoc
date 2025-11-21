@@ -91,25 +91,19 @@ public partial class NormalHome : System.Web.UI.Page
         }
     }
 	
-	
 	第三部分:NormalHome.aspx
 	<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="NormalHome.aspx.cs" Inherits="Ebonus.NormalHome" %>
-
 <!DOCTYPE html>
-
 <html lang="en">
 <head>
     <meta charset="UTF-8" http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta http-equiv="Cache-control" content="public" />
-    
-    <script type="text/javascript" src="Scripts/i18n/i18nextHttpBackend.js"></script>
-    <script type="text/javascript" src="Scripts/i18n/i18n.js?timestamp=<%= DateTime.Now.Ticks %>"></script>--%>
+   
     <title>
         <asp:Literal runat="server" Text="<%$ Resources:EbonusResource, defaultPageSystemTitle %>" />
     </title>
     <meta content='width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no' name='viewport' />
     <link href="Content/bootstrap.min.css" rel="stylesheet" />
-
     <style>
         .dropdown:hover .dropdown-menu {
             display: block;
@@ -140,15 +134,17 @@ public partial class NormalHome : System.Web.UI.Page
     </style>
 </head>
 <body>
-
     <form id="form1" runat="server">
         <nav class="navbar fixed-top navbar-expand-lg navbar-dark bg-dark">
             <div class="container-fluid">
                 <a class="navbar-brand" href="#" runat="server" id="systemMenu"></a>
-               
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#main_nav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
                 <div class="collapse navbar-collapse" id="main_nav">
                     <ul class="navbar-nav">
-                      
+                        <%--  <li class="nav-item active"><a class="nav-link" href="#">Home </a></li>--%>
+
                         <li class="nav-item dropdown">
                             <a class="nav-link  dropdown-toggle" href="#" data-bs-toggle="dropdown">
                                 <asp:Literal runat="server" Text="<%$ Resources:EbonusResource, navbarMainFunction1 %>" />
@@ -156,10 +152,42 @@ public partial class NormalHome : System.Web.UI.Page
                             <ul class="dropdown-menu">
                                 <li><a class="dropdown-item" href="Default.aspx" target="contentFrame">
                                     <asp:Literal runat="server" Text="<%$ Resources:EbonusResource, navbarSubFunction1 %>" /></a> </li>
-                            
+                                <li><a class="dropdown-item" href="TrackProcess.aspx" target="contentFrame">
+                                    <asp:Literal runat="server" Text="<%$ Resources:EbonusResource, navbarSubFunction2 %>" /></a> </li>
+                            </ul>
+                        </li>
+
+                        <li class="nav-item dropdown">
+                            <a class="nav-link  dropdown-toggle" href="#" data-bs-toggle="dropdown">
+                                <asp:Literal runat="server" Text="<%$ Resources:EbonusResource, navbarMainFunction2 %>" />
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="SummaryReport.aspx" target="contentFrame">
+                                    <asp:Literal runat="server" Text="<%$ Resources:EbonusResource, navbarSubFunction3 %>" /></a></li>
+                                <li><a class="dropdown-item" href="SlyGradeReport.aspx" target="contentFrame">
+                                    <asp:Literal runat="server" Text="<%$ Resources:EbonusResource, navbarSubFunction4 %>" /></a> </li>
+                                <li><a class="dropdown-item" href="DeptReport.aspx" target="contentFrame">
+                                    <asp:Literal runat="server" Text="<%$ Resources:EbonusResource, navbarSubFunction5 %>" /></a></li>
+                                <li><a class="dropdown-item" href="EmpReport.aspx" target="contentFrame">
+                                    <asp:Literal runat="server" Text="<%$ Resources:EbonusResource, navbarSubFunction6 %>" /></a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link  dropdown-toggle" href="#" data-bs-toggle="dropdown">
+                                <asp:Literal runat="server" Text="<%$ Resources:EbonusResource, navbarMainFunction3 %>" />
+                            </a>
+
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="SetSchedule.aspx" target="contentFrame">
+                                    <asp:Literal runat="server" Text="<%$ Resources:EbonusResource, navbarSubFunction7 %>" /></a></li>
+                                <li><a class="dropdown-item" href="UpdateEmpData.aspx" target="contentFrame">
+                                    <asp:Literal runat="server" Text="<%$ Resources:EbonusResource, navbarSubFunction8 %>" /></a></li>
+                             
+
                             </ul>
                         </li>
                     </ul>
+                    <!-- 右側元件 -->
                     <div class="d-flex  align-items-center ms-auto">
                         <asp:DropDownList ID="ddlLanguage" runat="server" AutoPostBack="True"
                             OnSelectedIndexChanged="ddlLanguage_SelectedIndexChanged"
@@ -168,8 +196,11 @@ public partial class NormalHome : System.Web.UI.Page
                             <asp:ListItem Text="繁體中文" Value="zh-TW" />
                         </asp:DropDownList>
                     </div>
+
                 </div>
+                <!-- navbar-collapse.// -->
             </div>
+            <!-- container-fluid.// -->
         </nav>
     </form>
 
@@ -179,8 +210,11 @@ public partial class NormalHome : System.Web.UI.Page
     </div>
     <script src="Scripts/jquery-3.6.3.min.js"></script>
     <script src="Scripts/bootstrap.min.js"></script>
+  
 </body>
 </html>
+
+
 
 第四部分:Global.aspx.cs 
 protected void Application_BeginRequest(object sender, EventArgs e) {
