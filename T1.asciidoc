@@ -36,7 +36,7 @@
         System.Threading.Thread.CurrentThread.CurrentUICulture = culture;
    }
    
-2. Login.aspx登入轉址到Home.aspx,Home.apsx.cs程式
+(2). Login.aspx登入轉址到Home.aspx,Home.apsx.cs程式
 
  protected void Page_Load(object sender, EventArgs e) {
       systemMenu.InnerText = SystemConstant.getCurrentSiteName() + " " + Resources.SystemMessages.systemNameLabel;
@@ -67,7 +67,7 @@
  }   
  
 
- 3. Home.aspx頁面
+ (3). Home.aspx頁面
 
  <%@ Page Language="C#" AutoEventWireup="true" CodeBehind="NormalHome.aspx.cs" Inherits="Ebonus.NormalHome" %>
 <!DOCTYPE html>
