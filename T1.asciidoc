@@ -4,6 +4,7 @@
 因目前系統語系只提供中文,英文
 
 (1). Global.asax.cs程式
+
  protected void Application_BeginRequest(object sender, EventArgs e) {
 
         var supportedCultures = new[] { "zh-TW", "en-US" }; 
@@ -51,8 +52,6 @@
  }
  
   protected void ddlLanguage_SelectedIndexChanged(object sender, EventArgs e) {
-
-   
       string lang = ddlLanguage.SelectedValue; // zh-TW 或 en-US
 
       // 設置 Cookie
@@ -67,7 +66,9 @@
       Response.Redirect(Request.RawUrl);
  }   
  
+
  3. Home.aspx頁面
+
  <%@ Page Language="C#" AutoEventWireup="true" CodeBehind="NormalHome.aspx.cs" Inherits="Ebonus.NormalHome" %>
 <!DOCTYPE html>
 <html lang="en">
